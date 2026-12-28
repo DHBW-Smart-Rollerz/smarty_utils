@@ -4,16 +4,20 @@ from typing import Any
 import rclpy
 from ament_index_python import get_package_share_directory
 from rcl_interfaces.msg import SetParametersResult
-from rclpy.node import Node
 from rclpy.parameter import Parameter
 
 from smarty_utils.enums import NodeState
+from smarty_utils.frame_tracing import TracedNode
 
 QOS_PROFILE = rclpy.qos.QoSProfile(depth=1)
 
 
-class SmartyNode(Node):
-    """Base class for all nodes in the smarty project."""
+class SmartyNode(TracedNode):
+    """Base class for all nodes in the smarty project.
+
+    Reports frame events for the runtime analysis while it is enabled (see
+    `smarty_utils.frame_tracing`).
+    """
 
     def __init__(
         self,
